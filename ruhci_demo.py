@@ -3,7 +3,7 @@ import sys
 from indexer.ast_parser import ASTParser
 from indexer.graph_builder import DependencyGraph
 from ruhci.engine.candidate.selector import CandidateSelector
-from ruhci.ranking.hybrid_ranker import HybridRankerV01
+from ruhci.ranking.hybrid_ranker import HybridRankerV02
 
 def main():
     print("Initializing Ruhci Demo Engine [Functional Research Preview]...")
@@ -53,7 +53,7 @@ def main():
     
     # 5. Ranker
     print(" -> Executing Hybrid Ranking Engine (Symbol + Dependency + Semantic)...")
-    ranker = HybridRankerV01()
+    ranker = HybridRankerV02()
     results = ranker.rank(query, candidates, metadata_index, graph)
     
     print("\n==================================================")

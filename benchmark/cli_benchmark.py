@@ -3,8 +3,8 @@ import sys
 import json
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from ruhci.candidate.selector import CandidateSelector
-from ruhci.ranking.hybrid_ranker import HybridRankerV01
+from ruhci.engine.candidate.selector import CandidateSelector
+from ruhci.ranking.hybrid_ranker import HybridRankerV02
 from ruhci.ranking.pruner import ContextPruner
 
 def evaluate_dataset(dataset_path: str, ranker, selector, pruner):
@@ -14,7 +14,7 @@ def evaluate_dataset(dataset_path: str, ranker, selector, pruner):
     all_mock_files = data.get("required_files", []) + data.get("supporting_files", []) + data.get("forbidden_files", []) + ["random_distractor.py"]
     
     candidates = selector.select(data['query'], all_mock_files, max_candidates=200)
-    ranked_output = ranker.rank(data['query'], candidates, data.get('required_symbols', []))
+    ranked_output = ranker.rank(data['query'], candidates, {}, None)
     
     top_k = pruner.prune(ranked_output)
     
@@ -56,7 +56,7 @@ def main():
     print("\nRUHCI SPRINT 3.6 PRUNING REPORT\n")
     dataset_dir = os.path.join(os.path.dirname(__file__), "datasets")
     
-    ranker = HybridRankerV01()
+    ranker = HybridRankerV02()
     selector = CandidateSelector()
     pruner = ContextPruner(mode="precision")
     

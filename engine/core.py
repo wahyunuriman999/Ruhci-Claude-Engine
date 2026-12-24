@@ -6,14 +6,15 @@
 # ==========================================
 
 from typing import Dict, Any, Optional
+import asyncio
 import time
-from .orchestrator import SystemOrchestrator
+from .orchestrator import RuhciOrchestrator
 
 class RuhciEngine:
     """The main entry point and execution loop for the Ruhci AI OS."""
     
     def __init__(self):
-        self.orchestrator = SystemOrchestrator()
+        self.orchestrator = RuhciOrchestrator()
         self.status = "initialized"
         self.boot_time = time.time()
         
@@ -36,10 +37,11 @@ class RuhciEngine:
             return {"error": "Engine is not running."}
             
         print(f"Executing objective: {objective}")
-        # Flow: Breakdown -> Dispatch -> Plan -> Decide -> Execute Tool -> Evaluate
-        
+        state = asyncio.run(self.orchestrator.run(objective))
+        task = state.tasks[-1]
         return {
-            "status": "completed",
+            "status": task.status.lower(),
             "objective": objective,
-            "runtime_seconds": time.time() - self.boot_time
+            "result": task.result,
+            "runtime_seconds": time.time() - self.boot_time,
         }
