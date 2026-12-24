@@ -6,7 +6,7 @@ from ruhci.ranking.hybrid_ranker import HybridRankerV02
 
 class RuhciEngine:
     def __init__(self, target_dir: str, extensions: list = None):
-        self.target_dir = target_dir
+        self.target_dir = os.path.abspath(target_dir)
         self.extensions = extensions or [".py"]
         self.ranker = HybridRankerV02()
 
@@ -14,14 +14,15 @@ class RuhciEngine:
         all_files = []
         excluded_files = set(os.environ.get("RUHCI_EXCLUDE_FILES", "").split(","))
         for root, dirs, files in os.walk(self.target_dir):
-            if any(ignored in root for ignored in ['venv', '.git', '__pycache__', 'node_modules', 'scratch']):
-                continue
-            for file in files:
+            ignored = {'venv', '.venv', '.git', '__pycache__', 'node_modules', 'scratch', '.ruhci_cache'}
+            dirs[:] = sorted(d for d in dirs if d not in ignored)
+            for file in sorted(files):
                 if any(file.endswith(ext) for ext in self.extensions) and file not in excluded_files:
                     filepath = os.path.join(root, file).replace('\\', '/')
                     if filepath.startswith('./'):
                         filepath = filepath[2:]
-                    all_files.append(filepath)
+                    if not os.path.islink(filepath):
+                        all_files.append(filepath)
 
         # Pre-cache all contents
         for f in all_files:
