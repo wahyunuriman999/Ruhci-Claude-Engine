@@ -43,3 +43,11 @@ jobs:
       run: |
         # Menjalankan test suite
         pytest tests/ -q
+
+    - name: Archive tested wheel
+      if: success() && matrix.python-version == '3.12'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruhci-wheel
+        path: dist/*.whl
+        if-no-files-found: error

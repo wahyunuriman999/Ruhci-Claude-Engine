@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](#)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#)
-[![Tests](https://img.shields.io/badge/tests-6%20passed%20%7C%2043%20skipped-yellow.svg)](#)
+[![Tests](https://img.shields.io/badge/tests-8%20passed%20%7C%2043%20skipped-yellow.svg)](#)
 [![Status](https://img.shields.io/badge/status-Active%20Development-yellow.svg)](#)
 
 <br/>
@@ -225,7 +225,7 @@ pytest tests/ -q
 
 **Current results:**
 ```
-6 passed, 43 skipped in 0.6s
+8 passed, 43 skipped
 # the 43 skips are real: those test files each explicitly skip with
 # "module not yet implemented" — they're placeholders for the roadmap
 # subsystems listed above, not currently-passing coverage.
